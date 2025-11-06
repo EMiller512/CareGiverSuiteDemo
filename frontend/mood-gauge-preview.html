@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Gauge Icon Preview</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #1e293b;
+            margin-bottom: 30px;
+        }
+        .icon-display {
+            display: flex;
+            gap: 60px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .icon-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .icon-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+        }
+        .mood-gauge {
+            position: relative;
+            display: inline-block;
+        }
+        svg {
+            display: block;
+        }
+        .emoji {
+            position: absolute;
+            color: #f97316;
+            font-weight: 400;
+            transform: translateX(-50%);
+        }
+        .emoji-left {
+            top: 62.5%;
+            left: 12.5%;
+        }
+        .emoji-right {
+            top: 62.5%;
+            right: 12.5%;
+            transform: translateX(50%) translateY(-6px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mood Gauge Icon Preview - Final</h1>
+        <p style="color: #64748b; margin-bottom: 30px;">
+            Emoji tops aligned with bottom of gauge arc
+        </p>
+        
+        <div class="icon-display">
+            <div class="icon-box">
+                <div class="mood-gauge">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="32"
+                        height="32"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#f97316"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M3 15a9 9 0 0 1 18 0" />
+                        <path d="M12 15l5 -7" />
+                    </svg>
+                    <span class="emoji emoji-left" style="font-size: 18px;">☹</span>
+                    <span class="emoji emoji-right" style="font-size: 28px;">☺</span>
+                </div>
+                <span class="icon-label">32px (Tile Size)</span>
+            </div>
+
+            <div class="icon-box">
+                <div class="mood-gauge">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="48"
+                        height="48"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#f97316"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M3 15a9 9 0 0 1 18 0" />
+                        <path d="M12 15l5 -7" />
+                    </svg>
+                    <span class="emoji emoji-left" style="font-size: 18px;">☹</span>
+                    <span class="emoji emoji-right" style="font-size: 28px;">☺</span>
+                </div>
+                <span class="icon-label">48px (Larger)</span>
+            </div>
+
+            <div class="icon-box">
+                <div class="mood-gauge">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="64"
+                        height="64"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#f97316"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M3 15a9 9 0 0 1 18 0" />
+                        <path d="M12 15l5 -7" />
+                    </svg>
+                    <span class="emoji emoji-left" style="font-size: 18px;">☹</span>
+                    <span class="emoji emoji-right" style="font-size: 28px;">☺</span>
+                </div>
+                <span class="icon-label">64px (Extra Large)</span>
+            </div>
+        </div>
+
+        <p style="color: #64748b; margin-top: 30px; font-size: 14px;">
+            Emojis positioned with tops at gauge bottom (62.5% from top)
+        </p>
+    </div>
+</body>
+</html>
+

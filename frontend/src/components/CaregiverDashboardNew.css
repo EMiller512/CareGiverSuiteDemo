@@ -1,0 +1,279 @@
+/* Caregiver Dashboard New - Main Layout */
+
+.caregiver-dashboard-new {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: 100vh;
+  background: #f8fafc;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top Navigation Header */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #475569;
+  transition: all 0.2s ease;
+}
+
+.menu-button:hover {
+  background: #f1f5f9;
+}
+
+.dashboard-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  flex: 1;
+  text-align: center;
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #ef4444;
+  transition: all 0.2s ease;
+}
+
+.logout-button:hover {
+  background: #fef2f2;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  top: 72px;
+  left: 0;
+  right: 0;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 90;
+  animation: slideDown 0.2s ease;
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: fit-content !important;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: #475569;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+  background: #f8fafc;
+}
+
+.menu-item.active {
+  background: #eff6ff;
+  color: #3b82f6;
+}
+
+.menu-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 8px 0;
+}
+
+.logout-item {
+  color: #ef4444;
+}
+
+.logout-item:hover {
+  background: #fef2f2;
+}
+
+/* Main Content Area */
+.dashboard-content {
+  /* Removed flex: 1 to prevent expansion - only take needed space */
+  overflow-y: auto;
+}
+
+/* Placeholder Views */
+.placeholder-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.placeholder-view svg {
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+.placeholder-view h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 8px 0;
+}
+
+.placeholder-view p {
+  font-size: 16px;
+  color: #64748b;
+  margin: 8px 0;
+}
+
+.placeholder-note {
+  font-style: italic;
+  color: #94a3b8;
+  margin-top: 16px !important;
+}
+
+/* Bottom Navigation Grid - Dashboard Only */
+.bottom-nav-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px; /* Reduced from 12px */
+  padding: 11px 12px; /* Reduced vertical by 10% from 12px, horizontal unchanged */
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 4px; /* Dramatically reduced from 20px → 12px → 4px */
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.nav-grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px; /* Reduced from 4px for tighter vertical spacing */
+  padding: 10px 16px; /* Reduced vertical padding further */
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #475569;
+  transition: all 0.2s ease;
+  font-size: 13px; /* Reduced from 14px */
+  font-weight: 500;
+  text-align: center;
+  box-shadow: none;
+  max-height: 64px; /* Constrain height to 10% less than original ~71px */
+}
+
+.nav-grid-item:hover {
+  background: #f0f9ff;
+  color: #3b82f6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-grid-item svg {
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.nav-grid-item span {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+  .dashboard-title {
+    font-size: 16px;
+  }
+  
+  .tab-button {
+    padding: 10px 4px;
+  }
+  
+  .tab-button svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .tab-button span {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Bottom tabs now always visible - responsive hiding removed */
+  
+  .dashboard-content {
+    padding-bottom: 80px; /* Space for bottom tabs */
+  }
+  
+  .dropdown-menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    border-bottom: none;
+    box-shadow: none;
+    animation: none;
+    padding: 0 20px;
+  }
+  
+  .menu-item {
+    flex: 0 0 auto;
+    padding: 12px 20px;
+    border-radius: 8px;
+  }
+  
+  .menu-divider {
+    display: none;
+  }
+}
+

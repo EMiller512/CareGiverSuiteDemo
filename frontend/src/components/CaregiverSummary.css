@@ -1,0 +1,287 @@
+/* Caregiver Summary - Mobile-First Design */
+
+.caregiver-summary-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 32px; /* Increased padding around tiles for more breathing room */
+  /* Removed min-height: 50vh to allow container to shrink */
+  display: flex;
+  align-items: center; /* Restored centering */
+  justify-content: center;
+}
+
+.summary-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 317px; /* Increased by 10% from 288px */
+}
+
+/* Tile base styles */
+.summary-tile {
+  position: relative;
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 20px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 
+              0 2px 4px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+  min-height: 0; /* Allow grid to control height */
+  min-width: 0; /* Allow grid to control width */
+}
+
+/* Hover effect */
+.summary-tile:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15),
+              0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.summary-tile:active {
+  transform: translateY(-2px) scale(1);
+}
+
+/* Alert state - contrasting color */
+.tile-alert {
+  background: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.tile-normal {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Cutout corners removed - using full rectangular tiles with white circle overlay */
+
+/* Tile content - adjusted positioning to avoid cutouts */
+.tile-icon {
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tile-icon svg {
+  width: 39px; /* Increased by ~22% from original 32px (35px + 10%) */
+  height: 39px;
+}
+
+.tile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0px; /* Removed gap entirely */
+  position: relative;
+  z-index: 1;
+  /* Full width available - no cutouts */
+  max-width: 100%;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Center content in all tiles */
+.summary-tile-top-left .tile-content,
+.summary-tile-bottom-left .tile-content {
+  align-self: center;
+}
+
+.summary-tile-top-right .tile-content,
+.summary-tile-bottom-right .tile-content {
+  align-self: center;
+}
+
+.tile-title {
+  font-size: 21px; /* Reduced by 2px from 23px */
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.tile-status {
+  font-size: 30px; /* Increased from 20px (50% increase) */
+  font-weight: 700;
+  color: #0f172a;
+  margin: 4px 0;
+}
+
+.tile-value {
+  font-size: 17px; /* Reduced by 1px from 18px */
+  font-weight: 600;
+  color: #0f172a;
+  margin: -4px 0 0 0; /* Negative top margin to move value significantly closer to title */
+}
+
+/* Fix emoji horizontal centering - compensate for asymmetric glyph spacing */
+.tile-value span {
+  position: relative;
+  left: 4px; /* Shift emoji 4px right to visually center it */
+}
+
+/* Heart Rate Circle */
+.heart-rate-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2),
+              0 4px 8px rgba(0, 0, 0, 0.1),
+              inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.heart-rate-circle:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25),
+              0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.heart-rate-circle:active {
+  transform: translate(-50%, -50%) scale(1.02);
+}
+
+/* Heart rate - abnormal/missing (yellow) */
+.heart-rate-circle.abnormal {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.heart-icon {
+  color: white;
+  margin-bottom: 4px;
+}
+
+.heart-rate-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+
+.heart-rate-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2),
+                0 4px 8px rgba(0, 0, 0, 0.1),
+                0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25),
+                0 6px 12px rgba(0, 0, 0, 0.15),
+                0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.pulse-animation {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.pulse-animation:hover {
+  animation: none;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .caregiver-summary-container {
+    padding: 24px 24px 8px 24px; /* Reduced bottom padding to prevent page scrolling on mobile */
+  }
+  
+  /* Keep gap at 16px to match desktop - removed override */
+  
+  .summary-tile {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  
+  .tile-title {
+    font-size: 21px; /* Match desktop size */
+  }
+  
+  .tile-status {
+    font-size: 30px; /* Not used, but kept for compatibility */
+  }
+  
+  .tile-value {
+    font-size: 17px; /* Match desktop size */
+  }
+  
+  .heart-rate-circle {
+    width: 75px;
+    height: 75px;
+  }
+  
+  .heart-rate-value {
+    font-size: 28px;
+  }
+  
+  .heart-icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .summary-tile-top-left::after,
+  .summary-tile-top-right::after,
+  .summary-tile-bottom-left::after,
+  .summary-tile-bottom-right::after {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (min-width: 768px) {
+  .summary-grid {
+    max-width: 381px; /* Increased by 10% from 346px */
+  }
+  
+  .heart-rate-circle {
+    width: 105px;
+    height: 105px;
+  }
+  
+  .heart-rate-value {
+    font-size: 36px;
+  }
+  
+  .summary-tile-top-left::after,
+  .summary-tile-top-right::after,
+  .summary-tile-bottom-left::after,
+  .summary-tile-bottom-right::after {
+    width: 80px;
+    height: 80px;
+  }
+}
+
